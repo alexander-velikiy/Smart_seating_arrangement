@@ -8,7 +8,7 @@ from datetime import datetime
 
 from flask import g
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "seating.db")
+DB_PATH = os.environ.get("DB_PATH", os.path.join(os.path.dirname(__file__), "seating.db"))
 
 ADMIN_USERNAME = "admin"
 ADMIN_DEFAULT_PASSWORD = "admin" 

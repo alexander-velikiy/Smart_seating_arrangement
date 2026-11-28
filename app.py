@@ -48,7 +48,7 @@ def create_app() -> Flask:
 
 if __name__ == "__main__":
     init_db()
-    print("\n  Smart Seating Layout Design and Planner — dev server")
+    print("\n  Smart Seating Layout Design and Planner")
     print("  → http://127.0.0.1:5000\n")
     application = create_app()
-    application.run(debug=True, port=5000)
+    application.run(debug=False, port=5000)
