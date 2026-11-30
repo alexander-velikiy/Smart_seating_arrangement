@@ -1,13 +1,14 @@
 # authentication module
 
 import hashlib
+import os
 import re
 import secrets
 from datetime import datetime
 from functools import wraps
 
 from flask import (
-    Blueprint, flash, redirect, render_template,
+    Blueprint, abort, flash, redirect, render_template,
     request, session, url_for,
 )
 
@@ -32,8 +33,7 @@ def verify_password(password: str, stored: str) -> bool:
 
 
 def validate_password(password: str) -> str | None:
-    # returns an error message if the password fails complexity rules,
-    # None if it's fine — keeps the caller's redirect/flash logic simple
+    # returns an error message if the password fails complexity
     if len(password) < 8:
         return "Password must be at least 8 characters."
     if not re.search(r"[A-Z]", password):
@@ -47,13 +47,18 @@ def validate_password(password: str) -> str | None:
     return None
 
 
+def registration_open() -> bool:
+    # toggle registration
+    return os.environ.get("ALLOW_REGISTRATION", "1") == "1"
+
+
 def login_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
         if "user_id" not in session:
             flash("Please log in to continue.", "info")
             return redirect(url_for("auth.auth_page"))
-        # force admin password change
+        # force admin to change their password
         if session.get("force_password_change") and request.endpoint != "auth.change_password":
             flash("Please set a new password before continuing.", "info")
             return redirect(url_for("auth.change_password"))
@@ -102,11 +107,13 @@ def auth_page():
         flash("Invalid credentials. Please try again.", "error")
         return redirect(url_for("auth.auth_page"))
 
-    return render_template("auth.html")
+    return render_template("auth.html", allow_registration=registration_open())
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register_page():
+    if not registration_open():
+        abort(404)
     if "user_id" in session:
         return _post_login_redirect()
 

@@ -11,7 +11,7 @@ from flask import g
 DB_PATH = os.environ.get("DB_PATH", os.path.join(os.path.dirname(__file__), "seating.db"))
 
 ADMIN_USERNAME = "admin"
-ADMIN_DEFAULT_PASSWORD = "admin" 
+ADMIN_DEFAULT_PASSWORD = os.environ.get("ADMIN_INITIAL_PASSWORD", "admin")
 
 def get_db():
     if "db" not in g:
