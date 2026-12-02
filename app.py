@@ -3,8 +3,10 @@
 import json
 import os
 import secrets
+from datetime import timedelta
 
 from flask import Flask
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from database import close_db, init_db
 
@@ -21,7 +23,24 @@ from sharing import sharing_bp
 
 def create_app() -> Flask:
     app = Flask(__name__)
-    app.secret_key = os.environ.get("SECRET_KEY", secrets.token_hex(32))
+    prod = os.environ.get("APP_ENV") == "production"
+
+    # random fallback is dev only: with 2 gunicorn workers each one would get
+    # its own key and logins would randomly fail
+    if prod and not os.environ.get("SECRET_KEY"):
+        raise RuntimeError("SECRET_KEY must be set when APP_ENV=production")
+    app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+
+    app.config.update(
+        SESSION_COOKIE_SAMESITE="Lax",   # only CSRF protection we have, forms have no tokens
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
+        MAX_CONTENT_LENGTH=2 * 1024 * 1024,   # csv import / json bodies, matches nginx
+    )
+    if prod:
+        # secure cookie needs https, so dev over http keeps working without it
+        app.config["SESSION_COOKIE_SECURE"] = True
+        # nginx is the only thing that can reach the container, trust one hop
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     app.jinja_env.filters["from_json"] = json.loads
 
