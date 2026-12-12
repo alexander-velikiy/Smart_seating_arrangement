@@ -5,31 +5,53 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <title>Smart Seating - {{ 'Edit: ' + arrangement.name if arrangement else 'New Arrangement' }}</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    :root { --border:#d0d0d0; --accent:#1a56db; --danger:#cc0000;
+      --muted:#9aa0a6; --text:#E0E0E0; --radius:8px; }
+    body { font-family: system-ui, Arial, sans-serif; font-size: 16px; margin: 0;
+      background: #0b0e14; color: var(--text); }
+    a { color: var(--accent); }
+    h2, h3 { color: var(--accent); margin: 12px 0 8px; }
+    h4 { margin: 12px 0 6px; }
+
     .app { display: flex; height: 100vh; }
-    .left, .right { width: 260px; flex-shrink: 0; padding: 16px; overflow-y: auto; box-sizing: border-box; }
-    .left { border-right: 1px solid #ccc; }
-    .right { border-left: 1px solid #ccc; }
-    .center { flex: 1; padding: 16px; overflow-y: auto; }
+    .left, .right { width: 300px; flex-shrink: 0; padding: 16px; overflow-y: auto; }
+    .left  { border-right: 1px solid var(--border); }
+    .right { border-left: 1px solid var(--border); }
+    .center { flex: 1; padding: 16px; overflow: auto; }
 
-    input, select, textarea { width: 100%; padding: 5px; margin-bottom: 8px; box-sizing: border-box; }
-    fieldset { margin-bottom: 16px; }
+    label { font-weight: 600; color: var(--muted); }
+    input, select, textarea { width: 100%; padding: 7px 9px; margin-bottom: 8px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      font-size: 16px; font-family: inherit; outline: none; }
+    input[type=checkbox] { width: auto; margin: 0 6px 0 0; }
+    input:focus, select:focus { border-color: var(--accent); }
+    fieldset { margin-bottom: 16px; padding: 12px; border: 1px solid var(--border);
+      border-radius: var(--radius); }
+    legend { padding: 0 6px; color: var(--accent); font-weight: 600; }
 
-    .p-row, .c-row { border: 1px solid #ddd; padding: 6px 8px; margin-bottom: 4px; font-size: 13px; }
-    .p-row button, .c-row button { float: right; }
+    button { padding: 6px 12px; background: var(--accent); color: #fff; border: none;
+      border-radius: var(--radius); font-size: 14px; font-weight: 600;
+      cursor: pointer; font-family: inherit; }
+    button:hover { background: #2f323a; }
+
+    .p-row, .c-row { border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 6px 8px; margin-bottom: 4px; }
+    .p-row button, .c-row button { float: right; padding: 0 8px; background: var(--danger); }
+    small { color: var(--muted); }
 
     table.grid { border-collapse: collapse; margin-bottom: 20px; }
-    table.grid td { width: 42px; height: 42px; border: 1px solid #999; text-align: center;
-                    font-size: 9px; vertical-align: middle; word-break: break-all; }
-    td.seat-normal  { background: #e8f0ff; }
-    td.seat-blocked { background: #ddd; color: #999; }
-    td.seat-aisle   { background: #e8fff0; }
-    td.seat-front   { background: #fff8e0; }
-    td.seat-exit    { background: #fff0f0; }
-    td.assigned     { border: 2px solid #1a56db; font-weight: bold; }
+    table.grid td { width: 56px; height: 48px; border: 1px solid var(--border); text-align: center;
+      font-size: 10px; vertical-align: middle; word-break: break-all; color: #fff; }
+    td.seat-normal  { background: #4062a0; }
+    td.seat-blocked { background: #271919; color: #999; }
+    td.seat-aisle   { background: #35a95e; }
+    td.seat-front   { background: #e1b82f; color: #111; }
+    td.seat-exit    { background: #f53d3d; }
+    td.assigned     { outline: 2px solid #fff; outline-offset: -3px; font-weight: bold; }
 
     table.result { border-collapse: collapse; }
-    table.result td, table.result th { border: 1px solid #ccc; padding: 5px 8px; }
+    table.result td, table.result th { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
   </style>
 </head>
 <body>
