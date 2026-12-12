@@ -7,72 +7,67 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --border:#d0d0d0; --accent:#1a56db; --danger:#cc0000;
-      --surface:#f5f5f5; --muted:#555; --radius:4px; }
-    body { font-family: system-ui, Arial, sans-serif; font-size: 14px;
-      background: #fff; color: #111; }
-    .topbar { display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 32px; background: var(--surface); border-bottom: 1px solid var(--border); }
-    .topbar strong { display: block; font-size: 14px; }
-    .topbar span.sub { font-size: 12px; color: var(--muted); }
-    .topbar form { display: flex; align-items: center; gap: 10px; }
-    .topbar .who { font-size: 13px; color: var(--muted); }
-    .page { max-width: 1000px; margin: 0 auto; padding: 28px 32px; }
-    h1 { font-size: 20px; margin-bottom: 4px; }
-    h2 { font-size: 15px; margin-bottom: 10px; }
-    .lead { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
-    .card { border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; margin-bottom: 24px; }
-    .add-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
-    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+      --muted:#9aa0a6; --text:#E0E0E0; --radius:8px; }
+    body { font-family: system-ui, Arial, sans-serif; font-size: 20px;
+      background: #0b0e14; color: var(--text); }
+    .page { max-width: 1000px; margin: 0 auto; padding: 32px 28px; }
+    .header { display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .header strong { display: block; font-size: 24px; color: var(--accent); }
+    .header form { display: flex; align-items: center; gap: 12px; }
+    h1 { font-size: 24px; color: var(--accent); margin-bottom: 4px; }
+    h2 { font-size: 20px; margin: 24px 0 10px; }
+    .lead { color: var(--muted); margin-bottom: 20px; }
+    .add-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 200px; }
+    .field label { font-weight: 600; color: var(--muted); }
     input { border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 7px 9px; font-size: 13px; font-family: inherit; width: 100%; }
-    input:focus { outline: none; border-color: var(--accent); }
-    .hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
-    .btn { padding: 7px 14px; background: var(--accent); color: #fff; border: none;
-      border-radius: var(--radius); font-size: 13px; font-weight: 600;
+      padding: 7px 9px; font-size: 20px; font-family: inherit;
+      outline: none; width: 100%; }
+    input:focus { border-color: var(--accent); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .btn { padding: 8px 14px; background: var(--accent); color: #fff; border: none;
+      border-radius: var(--radius); font-size: 16px; font-weight: 600;
       cursor: pointer; font-family: inherit; }
-    .btn:hover { background: #1446b8; }
-    .btn-sm { padding: 4px 10px; font-size: 12px; }
-    .btn-secondary { background: #fff; color: #111; border: 1px solid var(--border); }
-    .btn-secondary:hover { background: var(--surface); }
+    .btn:hover { background: #2f323a; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--danger); }
-    .btn-danger:hover { background: #a30000; }
     table { border-collapse: collapse; width: 100%; }
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-    th { background: var(--surface); font-size: 12px; }
+    th { background: #151a24; font-size: 16px; }
     td.actions { white-space: nowrap; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .badge { padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; border: 1px solid; }
+    .muted { color: var(--muted); font-size: 16px; }
+    .badge { padding: 1px 8px; border-radius: var(--radius); font-size: 14px; font-weight: 700; border: 1px solid; }
     .badge.admin   { background: #e8f0ff; color: var(--accent); border-color: #b3d0ff; }
-    .badge.planner { background: var(--surface); color: var(--muted); border-color: var(--border); }
-    .pill { font-size: 10px; color: #7a5a00; background: #fff8e0; border: 1px solid #e0c860;
-      border-radius: 3px; padding: 1px 5px; margin-left: 6px; }
-    .flash { padding: 8px 10px; border-radius: var(--radius); font-size: 13px;
+    .badge.planner { background: transparent; color: var(--muted); border-color: var(--border); }
+    .pill { font-size: 12px; color: #7a5a00; background: #fff8e0; border: 1px solid #e0c860;
+      border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+    .flash { padding: 8px 10px; border-radius: var(--radius); font-size: 14px;
       margin-bottom: 14px; border: 1px solid; }
     .flash.error   { background: #fff0f0; border-color: #f5b8b8; color: var(--danger); }
     .flash.success { background: #e8fff0; border-color: #a3e0b8; color: #1a7a3c; }
     .flash.info    { background: #e8f0ff; border-color: #b3d0ff; color: var(--accent); }
-    #tempBox { display: none; border: 1px solid #e0c860; background: #fff8e0;
+    #tempBox { display: none; border: 1px solid #e0c860; background: #fff8e0; color: #111;
       border-radius: var(--radius); padding: 12px 14px; margin-bottom: 20px; }
-    #tempBox code { font-family: ui-monospace, Consolas, monospace; font-size: 15px;
-      font-weight: 700; user-select: all; }
+    #tempBox code { font-family: ui-monospace, Consolas, monospace; font-weight: 700;
+      user-select: all; }
+    #tempBox .muted { color: #555; }
   </style>
 </head>
 <body>
-
-<div class="topbar">
-  <div>
-    <strong>Smart Seating</strong>
-    <span class="sub">Layout Design and Planner — Admin</span>
-  </div>
-  <form method="POST" action="/logout">
-    <span class="who">{{ user.username }} (admin)</span>
-    <button type="submit" class="btn btn-secondary btn-sm">Log out</button>
-  </form>
-</div>
-
 <div class="page">
+
+  <div class="header">
+    <div>
+      <strong>Smart Seating</strong>
+      Layout Design and Planner
+    </div>
+    <form method="POST" action="/logout">
+      <span>{{ user.username }} (admin)</span>
+      <button type="submit" class="btn btn-secondary">Log out</button>
+    </form>
+  </div>
+
   <h1>Admin Panel</h1>
   <p class="lead">Add event planners and manage every account in the system.</p>
 
@@ -88,32 +83,30 @@
     <p class="muted" style="margin-top:6px;">
       Shown once. Give it to the user directly — they must change it at next login.
     </p>
-    <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;"
+    <button type="button" class="btn btn-secondary" style="margin-top:8px; color:#111; border-color:#999;"
             onclick="document.getElementById('tempBox').style.display='none'">Dismiss</button>
   </div>
 
-  <div class="card">
-    <h2>Add event planner</h2>
-    <form method="POST" action="/admin/users" class="add-form">
-      <div class="field">
-        <label>Username</label>
-        <input type="text" name="username" minlength="3" autocomplete="off" required />
-      </div>
-      <div class="field">
-        <label>Email</label>
-        <input type="email" name="email" autocomplete="off" required />
-      </div>
-      <div class="field">
-        <label>Initial password</label>
-        <input type="text" name="password" minlength="8" autocomplete="off" required />
-      </div>
-      <button type="submit" class="btn">+ Add Planner</button>
-    </form>
-    <p class="hint">
-      8+ characters, upper &amp; lower case, a number, and a symbol.
-      The planner will be asked to change it at first login.
-    </p>
-  </div>
+  <h2>Add event planner</h2>
+  <form method="POST" action="/admin/users" class="add-form">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="username" minlength="3" autocomplete="off" required />
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" autocomplete="off" required />
+    </div>
+    <div class="field">
+      <label>Initial password</label>
+      <input type="text" name="password" minlength="8" autocomplete="off" required />
+    </div>
+    <button type="submit" class="btn">+ Add Planner</button>
+  </form>
+  <p class="hint">
+    8+ characters, upper &amp; lower case, a number, and a symbol.
+    The planner will be asked to change it at first login.
+  </p>
 
   <h2>All users (<span id="userCount">{{ users | length }}</span>)</h2>
   <table>
@@ -129,11 +122,11 @@
                 {% if not u.force_password_change %}style="display:none"{% endif %}>pw pending</span>
         </td>
         <td class="actions">
-          <button type="button" class="btn btn-secondary btn-sm"
+          <button type="button" class="btn btn-secondary"
                   data-id="{{ u.id }}" data-name="{{ u.username }}"
                   onclick="resetPassword(this)">Change password</button>
           {% if u.username != 'admin' and u.id != user.id %}
-          <button type="button" class="btn btn-danger btn-sm"
+          <button type="button" class="btn btn-danger"
                   data-id="{{ u.id }}" data-name="{{ u.username }}"
                   onclick="deleteUser(this)">Delete</button>
           {% endif %}
